@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#eaf3ff">
+  <meta name="description" content="A little note from dit — a collection of little moments and endless memories.">
+  <title>a little note from dit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy:#183b63; --blue:#4e79a7; --pale:#eaf3ff; --ice:#f6faff;
+      --line:#d5e4f5; --ink:#263b52; --muted:#7890a9; --white:#fff;
+      --shadow:0 24px 70px rgba(37,76,119,.12);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;min-height:100%;background:var(--pale);color:var(--ink)}
+    body{font-family:"DM Sans",sans-serif;overflow-x:hidden}
+    button{font:inherit}
+    .ambient{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+    .ambient:before,.ambient:after{content:"";position:absolute;border-radius:50%;filter:blur(2px);opacity:.55}
+    .ambient:before{width:420px;height:420px;top:-190px;right:-120px;background:#d2e6ff}
+    .ambient:after{width:360px;height:360px;bottom:-190px;left:-120px;background:#dcecff}
+    .shell{position:relative;z-index:1;min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:22px 16px 24px}
+    .topbar{width:min(100%,850px);display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 auto 14px}
+    .brand{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:700}
+    .music{border:1px solid var(--line);background:rgba(255,255,255,.75);color:var(--navy);border-radius:99px;padding:9px 14px;font-size:12px;cursor:pointer;box-shadow:0 5px 20px #244d7610}
+    .music.playing{background:var(--navy);color:white;border-color:var(--navy)}
+    .book{width:min(100%,850px);min-height:min(690px,calc(100svh - 118px));background:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.9);border-radius:26px;box-shadow:var(--shadow);position:relative;overflow:hidden;display:flex;flex-direction:column}
+    .book:before{content:"";position:absolute;inset:12px;border:1px solid #e7eff8;border-radius:18px;pointer-events:none}
+    .slide{display:none;flex:1;min-height:590px;padding:clamp(34px,7vw,76px);position:relative;animation:appear .45s ease both}
+    .slide.active{display:flex;flex-direction:column;justify-content:center}
+    @keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    .eyebrow{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--blue);font-weight:700;margin-bottom:20px}
+    h1,h2,h3{font-family:"Playfair Display",serif;color:var(--navy);font-weight:500;margin:0}
+    h1{font-size:clamp(42px,8vw,76px);line-height:1.04;letter-spacing:-.04em}
+    h2{font-size:clamp(32px,6vw,54px);line-height:1.1;letter-spacing:-.025em}
+    p{font-size:clamp(14px,1.8vw,16px);line-height:1.95;color:#526b84;margin:18px 0 0;max-width:620px}
+    .script{font-family:"Caveat",cursive;color:var(--blue);font-size:clamp(27px,4vw,38px);margin-top:18px}
+    .cover{align-items:center;text-align:center;background:radial-gradient(ellipse at 50% 45%,#f7fbff 0,#fff 55%,#edf5ff 100%)}
+    .cover .ornament{font-size:30px;color:#83a9d2;margin-bottom:24px;letter-spacing:.3em}
+    .cover h1{max-width:650px}
+    .cover .subtitle{font-family:"Playfair Display",serif;font-style:italic;font-size:clamp(17px,3vw,22px);color:#6d8cac;margin-top:18px}
+    .cover .credit{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#91a7bd;margin-top:52px}
+    .rule{width:54px;height:1px;background:#a9c4e1;margin:28px 0}
+    .letter{background:linear-gradient(135deg,#fff 0%,#f5f9ff 100%)}
+    .letter .salute{font-family:"Caveat",cursive;font-size:36px;color:var(--blue);margin-bottom:12px}
+    .letter p+p{margin-top:13px}
+    .center{align-items:center;text-align:center}
+    .quote{font-family:"Playfair Display",serif;font-size:clamp(23px,4.5vw,40px);line-height:1.45;color:var(--navy);max-width:650px}
+    .quote em{color:#7198c0;font-weight:400}
+    .memory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px;max-width:560px}
+    .memory-card{min-height:135px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#fff,#f1f7ff);padding:20px;display:flex;flex-direction:column;justify-content:space-between}
+    .memory-card b{font-family:"Playfair Display",serif;color:var(--navy);font-size:19px;font-weight:500}
+    .memory-card span{font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+    .author-note{background:#f7fbff}
+    .author-note p{max-width:680px}
+    .clock-slide{padding:clamp(24px,5vw,54px);align-items:center;text-align:center;background:linear-gradient(160deg,#f9fcff,#edf5ff)}
+    .clock-face{width:min(68vw,390px);aspect-ratio:1;border-radius:50%;border:1px solid #c9dced;background:rgba(255,255,255,.75);position:relative;margin:10px auto 24px;box-shadow:inset 0 0 0 10px #ffffffa8,0 20px 55px #315d8618}
+    .clock-face:before{content:"";position:absolute;inset:12px;border:1px dashed #b8cee4;border-radius:50%}
+    .clock-center{position:absolute;width:9px;height:9px;background:var(--navy);border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4}
+    .hand{position:absolute;left:50%;bottom:50%;transform-origin:bottom center;border-radius:10px;background:var(--navy);z-index:3}
+    .hour{height:25%;width:4px;transform:translateX(-50%) rotate(35deg)}
+    .minute{height:34%;width:2px;transform:translateX(-50%) rotate(135deg);background:#6c96bf}
+    .tick{position:absolute;left:50%;top:50%;width:2px;height:10px;background:#8baaca;transform-origin:0 0;border-radius:2px}
+    .tick.major{height:16px;width:3px;background:#557da6}
+    .clock-number{position:absolute;transform:translate(-50%,-50%);font-family:"Playfair Display",serif;color:var(--navy);font-size:clamp(13px,2vw,18px);font-weight:600}
+    .photo-dot{position:absolute;width:34px;height:34px;border:2px solid white;border-radius:50%;background:#dcecff;box-shadow:0 3px 12px #244d762b;overflow:hidden;cursor:pointer;padding:0;z-index:5}
+    .photo-dot img{width:100%;height:100%;object-fit:cover;display:block}
+    .clock-caption{font-family:"Playfair Display",serif;font-size:clamp(22px,4vw,31px);color:var(--navy);font-style:italic}
+    .clock-sub{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+    .closing{align-items:center;text-align:center;background:radial-gradient(ellipse at center,#fff 0,#f0f7ff 75%)}
+    .closing h2{max-width:600px}
+    .closing .signature{font-family:"Caveat",cursive;font-size:34px;color:var(--blue);margin-top:32px}
+    .footer{width:min(100%,850px);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 4px 0;color:#8198af;font-size:11px}
+    .progress{display:flex;align-items:center;gap:8px}
+    .progress strong{color:var(--navy);font-size:12px}
+    .nav{display:flex;gap:8px}
+    .nav button{width:38px;height:38px;border-radius:50%;border:1px solid #cfdeed;background:#fff;color:var(--navy);font-size:19px;cursor:pointer;transition:.2s}
+    .nav button:hover{background:var(--navy);color:white;border-color:var(--navy)}
+    .nav button:disabled{opacity:.35;cursor:not-allowed}
+    .hint{font-size:10px;color:#9aafc3;letter-spacing:.08em}
+    .lightbox{display:none;position:fixed;inset:0;background:#102a45e8;z-index:10;align-items:center;justify-content:center;padding:24px}
+    .lightbox.open{display:flex}
+    .lightbox img{max-width:min(90vw,700px);max-height:82vh;object-fit:contain;border-radius:12px;box-shadow:0 20px 80px #0005}
+    .lightbox button{position:absolute;top:20px;right:20px;border:1px solid #ffffff70;background:#ffffff20;color:white;border-radius:50%;width:42px;height:42px;font-size:22px;cursor:pointer}
+    @media(max-width:600px){
+      .shell{padding:12px 10px 18px}.topbar{margin-bottom:10px}.book{min-height:calc(100svh - 108px);border-radius:20px}.book:before{inset:8px;border-radius:14px}
+      .slide{min-height:570px;padding:42px 29px}.clock-slide{padding:34px 20px}.clock-face{width:min(76vw,330px)}
+      .memory-grid{gap:8px}.memory-card{min-height:120px;padding:14px}.footer{padding-top:11px}.hint{display:none}
+    }
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <div class="ambient"></div>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">a little collection of moments</div>
+      <button class="music" id="musicButton" type="button" aria-label="Putar atau jeda musik">♪ <span>play music</span></button>
+    </header>
+
+    <audio id="backgroundMusic" src="lagu.mp3" loop preload="none"></audio>
+
+    <section class="book" aria-label="A little note from dit">
+      <!-- 01 / COVER -->
+      <article class="slide cover active">
+        <div class="ornament">✳　✧　✳</div>
+        <div class="eyebrow">a little note from</div>
+        <h1>dit</h1>
+        <div class="subtitle">a story, a thousand little feelings.</div>
+        <div class="rule"></div>
+        <div class="script">for every heart that stayed.</div>
+        <div class="credit">written by dit · presented by ardhian</div>
+      </article>
+
+      <!-- 02 / OPENING -->
+      <article class="slide center">
+        <div class="eyebrow">02 — a small beginning</div>
+        <div class="quote">Some stories leave a little <em>something</em> behind.</div>
+        <p>And sometimes, the things that stay with us are not only the scenes we read, but the feelings, the people, and the little moments we found along the way.</p>
+        <div class="script">so, here's a little note.</div>
+      </article>
+
+      <!-- 03 / DEAR READERS -->
+      <article class="slide letter">
+        <div class="eyebrow">03 — a note to you</div>
+        <div class="salute">Dear readers,</div>
+        <h2>thank you for being here.</h2>
+        <p>Untuk setiap waktu yang kalian luangkan, setiap bab yang kalian baca, dan setiap bentuk dukungan yang kalian berikan untuk Elang dan Zeyran — terima kasih banyak.</p>
+        <p>Mungkin buat sebagian orang, ini hanya sebuah cerita. Tapi buat dit, setiap respons, komentar, dan kehadiran kalian punya arti yang jauh lebih besar dari yang bisa dijelaskan lewat kata-kata.</p>
+      </article>
+
+      <!-- 04 / THE CHARACTERS -->
+      <article class="slide center">
+        <div class="eyebrow">04 — the little universe</div>
+        <h2>Elang &amp; Zeyran</h2>
+        <p>Dua nama yang tumbuh dari rangkaian kata, lalu menemukan tempatnya sendiri di hati orang-orang yang membaca. Terima kasih sudah ikut mengenal mereka, memahami cerita mereka, dan memberi ruang untuk keduanya hidup lebih lama dari halaman terakhir.</p>
+        <div class="memory-grid">
+          <div class="memory-card"><b>Elang</b><span>a part of this story</span></div>
+          <div class="memory-card"><b>Zeyran</b><span>a part of this journey</span></div>
+        </div>
+      </article>
+
+      <!-- 05 / GRATITUDE -->
+      <article class="slide letter">
+        <div class="eyebrow">05 — with gratitude</div>
+        <h2>every little thing mattered.</h2>
+        <p>Terima kasih untuk komentar sederhana yang mungkin kalian tulis tanpa berpikir panjang, untuk antusiasme setiap kali cerita berlanjut, juga untuk semua hal kecil yang membuat proses ini terasa menyenangkan.</p>
+        <p>Kalian mungkin tidak selalu sadar, tapi dukungan itu sampai. Dan setiap kali sampai, ada alasan baru untuk terus menulis dan menyelesaikan cerita ini sebaik yang dit bisa lakukan.</p>
+        <div class="script">it meant more than you know.</div>
+      </article>
+
+      <!-- 06 / APOLOGY -->
+      <article class="slide letter">
+        <div class="eyebrow">06 — a little apology</div>
+        <h2>for the things left imperfect.</h2>
+        <p>Dit juga ingin meminta maaf apabila selama perjalanan cerita ini ada bagian yang terasa kurang, alur yang belum tersampaikan dengan baik, atau hal-hal yang mungkin tidak sesuai dengan harapan kalian.</p>
+        <p>Sebuah cerita tentu tidak selalu bisa hadir dengan sempurna. Namun, setiap bagiannya ditulis dengan usaha dan niat terbaik yang bisa diberikan saat itu. Terima kasih sudah tetap memberi kesempatan dan pengertian.</p>
+      </article>
+
+      <!-- 07 / KEEP THE MEMORY -->
+      <article class="slide center author-note">
+        <div class="eyebrow">07 — keep a little piece</div>
+        <div class="quote">I hope they stay with you, even after the last page.</div>
+        <p>Semoga Elang dan Zeyran tetap punya tempat kecil di ingatan kalian. Bukan hanya sebagai karakter dalam sebuah AU, tetapi sebagai bagian dari masa-masa yang pernah kita lewati bersama lewat cerita ini.</p>
+        <div class="script">some things are worth remembering.</div>
+      </article>
+
+      <!-- 08 / THE JOURNEY -->
+      <article class="slide">
+        <div class="eyebrow">08 — along the way</div>
+        <h2>little moments, collected.</h2>
+        <p>Perjalanan ini tersusun dari banyak hal: halaman yang ditunggu, percakapan yang dibagikan, tawa kecil, rasa penasaran, sampai perasaan yang mungkin sulit diberi nama.</p>
+        <p>Kalau suatu hari kalian mengingat cerita ini lagi, semoga yang datang bukan hanya akhir ceritanya, tetapi juga rasa hangat saat pertama kali ikut menjadi bagian di dalamnya.</p>
+        <div class="memory-grid">
+          <div class="memory-card"><b>the words</b><span>that brought us here</span></div>
+          <div class="memory-card"><b>the people</b><span>who made it matter</span></div>
+        </div>
+      </article>
+
+      <!-- 09 / THANK YOU -->
+      <article class="slide letter">
+        <div class="eyebrow">09 — before we part</div>
+        <h2>one more thank you.</h2>
+        <p>Terima kasih sudah menjadi bagian dari perjalanan kecil ini. Terima kasih sudah menyambut cerita, mengenali karakternya, dan ikut membuat dunia yang sederhana ini terasa begitu hidup.</p>
+        <p>Untuk semua yang pernah membaca dari awal, yang baru menemukan cerita ini di tengah jalan, atau yang mungkin hanya sempat singgah sebentar — kehadiran kalian tetap berarti.</p>
+      </article>
+
+      <!-- 10 / SEE YOU -->
+      <article class="slide center">
+        <div class="eyebrow">10 — until another story</div>
+        <div class="quote">Maybe this is an ending, but it doesn't have to be <em>goodbye</em> to stories.</div>
+        <p>Sampai bertemu lagi di cerita yang lain, di semesta yang berbeda, dan di halaman-halaman baru yang mungkin akan kita temukan nanti.</p>
+        <div class="script">with love and gratitude, dit.</div>
+      </article>
+
+      <!-- 11 / CLOCK PHOTO GALLERY -->
+      <article class="slide clock-slide">
+        <div class="eyebrow">11 — time keeps little things</div>
+        <div class="clock-face" id="clockFace" aria-label="Jam kenangan dengan dua belas foto">
+          <div class="clock-center"></div>
+          <div class="hand hour"></div><div class="hand minute"></div>
+        </div>
+        <div class="clock-caption">little moments, endless memories.</div>
+        <div class="clock-sub">12 little frames · one lovely story</div>
+      </article>
+
+      <!-- 12 / CLOSING -->
+      <article class="slide closing">
+        <div class="ornament">✧　✳　✧</div>
+        <div class="eyebrow">a final note</div>
+        <h2>thank you for making this story feel alive.</h2>
+        <p>Until we meet again, somewhere between words and memories.</p>
+        <div class="signature">dit ♡</div>
+        <div class="credit">written by dit · presented by ardhian</div>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <div class="progress"><strong id="pageNumber">01</strong><span> / 12</span></div>
+      <div class="hint">use the arrows to turn the page</div>
+      <div class="nav">
+        <button id="prevButton" type="button" aria-label="Halaman sebelumnya" disabled>‹</button>
+        <button id="nextButton" type="button" aria-label="Halaman berikutnya">›</button>
+      </div>
+    </footer>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto kenangan">
+    <button id="closeLightbox" type="button" aria-label="Tutup">×</button>
+    <img id="lightboxImage" src="" alt="Foto kenangan">
+  </div>
+
+  <script>
+    (() => {
+      const slides = [...document.querySelectorAll('.slide')];
+      const pageNumber = document.getElementById('pageNumber');
+      const prev = document.getElementById('prevButton');
+      const next = document.getElementById('nextButton');
+      let current = 0;
+
+      function showSlide(index) {
+        current = Math.max(0, Math.min(slides.length - 1, index));
+        slides.forEach((slide, i) => {
+          slide.classList.toggle('active', i === current);
+          slide.setAttribute('aria-hidden', i === current ? 'false' : 'true');
+        });
+        pageNumber.textContent = String(current + 1).padStart(2, '0');
+        prev.disabled = current === 0;
+        next.disabled = current === slides.length - 1;
+      }
+      prev.addEventListener('click', () => showSlide(current - 1));
+      next.addEventListener('click', () => showSlide(current + 1));
+      document.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight') showSlide(current + 1);
+        if (e.key === 'ArrowLeft') showSlide(current - 1);
+        if (e.key === 'Escape') closeLightbox();
+      });
+
+      const audio = document.getElementById('backgroundMusic');
+      const musicButton = document.getElementById('musicButton');
+      musicButton.addEventListener('click', async () => {
+        if (audio.paused) {
+          try {
+            await audio.play();
+            musicButton.classList.add('playing');
+            musicButton.querySelector('span').textContent = 'pause music';
+          } catch (error) {
+            musicButton.querySelector('span').textContent = 'tap to play';
+          }
+        } else {
+          audio.pause();
+          musicButton.classList.remove('playing');
+          musicButton.querySelector('span').textContent = 'play music';
+        }
+      });
+
+      const clock = document.getElementById('clockFace');
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImage = document.getElementById('lightboxImage');
+      function closeLightbox() { lightbox.classList.remove('open'); }
+      for (let i = 1; i <= 12; i++) {
+        const angle = (i * 30 - 90) * Math.PI / 180;
+        const number = document.createElement('span');
+        number.className = 'clock-number';
+        number.textContent = i;
+        number.style.left = `${50 + Math.cos(angle) * 40}%`;
+        number.style.top = `${50 + Math.sin(angle) * 40}%`;
+        clock.appendChild(number);
+
+        const dot = document.createElement('button');
+        dot.className = 'photo-dot';
+        dot.type = 'button';
+        dot.style.left = `${50 + Math.cos(angle) * 34}%`;
+        dot.style.top = `${50 + Math.sin(angle) * 34}%`;
+        dot.style.transform = 'translate(-50%,-50%)';
+        dot.setAttribute('aria-label', `Buka foto ${i}`);
+        const img = document.createElement('img');
+        img.src = `${i}.jpg`;
+        img.alt = `Kenangan ${i}`;
+        img.onerror = () => { dot.style.display = 'none'; };
+        dot.appendChild(img);
+        dot.addEventListener('click', () => {
+          lightboxImage.src = `${i}.jpg`;
+          lightbox.classList.add('open');
+        });
+        clock.appendChild(dot);
+
+        const tick = document.createElement('span');
+        tick.className = 'tick' + (i % 3 === 0 ? ' major' : '');
+        tick.style.transform = `rotate(${i * 30}deg) translateY(-${Math.min(clock.clientWidth,390) * .455}px)`;
+        clock.appendChild(tick);
+      }
+      document.getElementById('closeLightbox').addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+      showSlide(0);
+    })();
+  </script>
+</body>
+</html>
